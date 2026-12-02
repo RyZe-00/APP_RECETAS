@@ -1,79 +1,84 @@
-<h1>Recetas</h1>
-
-<% if user_signed_in? %>
-  <%= link_to 'Nueva Receta', new_recipe_path, class: 'btn btn-primary mb-3' %>
-<% end %>
-
-<%= search_form_for @q do |f| %>
-  <div class="form-group">
-    <%= f.label :title_cont, "Buscar por título" %>
-    <div class="input-group">
-      <%= f.search_field :title_cont, class: 'form-control' %>
-      <div class="input-group-append">
-        <%= f.submit "Buscar", class: 'btn btn-primary' %>
-      </div>
-    </div>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+  <div>
+    <h1 class="h2 fw-bold mb-1">Catálogo de Recetas</h1>
+    <p class="text-muted mb-0">Descubre, guarda y comparte tus preparaciones favoritas en MiReceta.</p>
   </div>
-<% end %>
 
-<div class="row">
-  <% @recipes.each do |recipe| %>
-  <div class="col-lg-4 mb-4">
-    <div class="card">
-      <% if recipe.image.attached? %>
-        <!-- Título -->
-        <h5 class="card-title text-center mt-3"><%= recipe.title %></h5>
-
-        <!-- Aquí muestras la imagen -->
-        <%= image_tag recipe.image, class: "card-img-top img-fluid" %>
-
-        <!-- Botones de acción -->
-        <div class="card-footer d-flex justify-content-center">
-          <%= link_to recipe do %>
-            <% if user_signed_in? && current_user == recipe.user %>
-              <div class="btn-group" role="group">
-                <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
-                <%= link_to 'Editar', edit_recipe_path(recipe), class: 'btn btn-outline-secondary mx-1' %>
-                <%= link_to 'Eliminar', recipe, method: :delete, data: { confirm: '¿Estás seguro?' }, class: 'btn btn-outline-danger mx-1' %>
-              </div>
-            <% elsif user_signed_in? %>
-              <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
-            <% else %>
-              <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
-            <% end %>
-          <% end %>
-        </div>
-      <% else %>
-        <!-- Si no hay imagen adjunta, muestra un texto alternativo o deja en blanco -->
-        <div class="card-body">
-          <h5 class="card-title text-center"><%= recipe.title %></h5>
-          <p class="card-text">Ingredientes: <%= truncate(recipe.ingredients, length: 50) %></p>
-          <p class="card-text">Instrucciones: <%= truncate(recipe.instructions, length: 100) %></p>
-          <p class="card-text">Usuario: <%= recipe.user.email %></p>
-        </div>
-
-        <!-- Botones de acción -->
-        <div class="card-footer d-flex justify-content-center">
-          <%= link_to recipe do %>
-            <% if user_signed_in? && current_user == recipe.user %>
-              <div class="btn-group" role="group">
-                <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
-                <%= link_to 'Editar', edit_recipe_path(recipe), class: 'btn btn-outline-secondary mx-1' %>
-                <%= link_to 'Eliminar', recipe, method: :delete, data: { confirm: '¿Estás seguro?' }, class: 'btn btn-outline-danger mx-1' %>
-              </div>
-            <% elsif user_signed_in? %>
-              <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
-            <% else %>
-              <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
-            <% end %>
-          <% end %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-<% end %>
+  <% if user_signed_in? %>
+    <%= link_to new_recipe_path, class: "btn btn-warning text-dark fw-semibold rounded-pill px-4 shadow-sm" do %>
+      <i class="bi bi-plus-circle me-1"></i> Nueva Receta
+    <% end %>
+  <% end %>
 </div>
 
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body p-3">
+    <%= search_form_for @q, url: recipes_path, method: :get, html: { class: "row g-2 align-items-center" } do |f| %>
+      <div class="col-12 col-md-9">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0 text-muted">
+            <i class="bi bi-search"></i>
+          </span>
+          <%= f.search_field :title_or_ingredients_cont,
+                             class: "form-control border-start-0",
+                             placeholder: "Buscar por título o ingrediente (ej. Quinua, Lentejas, Tacos)..." %>
+        </div>
+      </div>
+      <div class="col-12 col-md-3 d-flex gap-2">
+        <%= f.submit "Buscar", class: "btn btn-dark flex-grow-1 rounded-pill fw-semibold" %>
+        <% if params[:q].present? %>
+          <%= link_to "Limpiar", recipes_path, class: "btn btn-outline-secondary rounded-pill" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
 
+<% if @recipes.any? %>
+  <div class="row g-4">
+    <% @recipes.each do |recipe| %>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm overflow-hidden">
+          <% if recipe.image.attached? %>
+            <%= image_tag recipe.image, class: "card-img-top object-fit-cover", style: "height: 210px;", alt: recipe.title %>
+          <% else %>
+            <div class="bg-secondary-subtle d-flex align-items-center justify-content-center text-muted" style="height: 210px;">
+              <i class="bi bi-image fs-1"></i>
+            </div>
+          <% end %>
 
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title fw-bold mb-1"><%= recipe.title %></h2>
+            <p class="text-muted small mb-2">
+              <i class="bi bi-person-circle me-1"></i>Por <strong><%= recipe.user.nombre_mostrar %></strong>
+            </p>
 
+            <% if recipe.tag_list.any? %>
+              <div class="mb-3 d-flex flex-wrap gap-1">
+                <% recipe.tag_list.each do |tag| %>
+                  <span class="badge bg-light text-dark border"><%= tag %></span>
+                <% end %>
+              </div>
+            <% end %>
+
+            <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+              <%= link_to recipe_path(recipe), class: "btn btn-dark btn-sm rounded-pill px-3" do %>
+                <i class="bi bi-eye me-1"></i> Ver receta
+              <% end %>
+              <%= render "favorites/button", recipe: recipe %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="card border-0 shadow-sm text-center py-5">
+    <div class="card-body">
+      <i class="bi bi-search text-muted display-5 d-block mb-3"></i>
+      <h2 class="h5 fw-bold">No se encontraron recetas</h2>
+      <p class="text-muted mb-3">Prueba con otro término de búsqueda o vuelve a ver todo el catálogo.</p>
+      <%= link_to "Ver todas las recetas", recipes_path, class: "btn btn-outline-dark rounded-pill px-4" %>
+    </div>
+  </div>
+<% end %>
