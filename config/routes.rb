@@ -1,19 +1,14 @@
 Rails.application.routes.draw do
-  resources :comments
   devise_for :users
-  resources :recipes
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-  # Defines the root path route ("/")
-  # root "articles#index"
-  root 'recipes#index'
+  root "recipes#index"
+
+  resources :comments
 
   resources :recipes do
-    post 'toggle_favorite', on: :member
-    get 'toggle_favorite', on: :member  # Agrega esta línea
+    member do
+      post :toggle_favorite
+      get :toggle_favorite
+    end
+    resources :comments, only: %i[create destroy]
   end
-
-  resources :recipes do
-    resources :comments, only: [:create, :destroy]
-  end
-
 end

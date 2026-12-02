@@ -1,25 +1,21 @@
-<%- if controller_name != 'sessions' %>
-  <%= link_to "Log in", new_session_path(resource_name) %><br />
-<% end %>
-
-<%- if devise_mapping.registerable? && controller_name != 'registrations' %>
-  <%= link_to "Sign up", new_registration_path(resource_name) %><br />
-<% end %>
-
-<%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
-  <%= link_to "Forgot your password?", new_password_path(resource_name) %><br />
-<% end %>
-
-<%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
-  <%= link_to "Didn't receive confirmation instructions?", new_confirmation_path(resource_name) %><br />
-<% end %>
-
-<%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
-  <%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name) %><br />
-<% end %>
-
-<%- if devise_mapping.omniauthable? %>
-  <%- resource_class.omniauth_providers.each do |provider| %>
-    <%= button_to "Sign in with #{OmniAuth::Utils.camelize(provider)}", omniauth_authorize_path(resource_name, provider), data: { turbo: false } %><br />
+<div class="d-grid gap-2">
+  <%- if controller_name != 'sessions' %>
+    <p class="text-muted small mb-1">¿Ya tienes una cuenta?</p>
+    <%= link_to new_session_path(resource_name), class: "btn btn-outline-dark btn-sm rounded-pill fw-semibold" do %>
+      <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión
+    <% end %>
   <% end %>
-<% end %>
+
+  <%- if devise_mapping.registerable? && controller_name != 'registrations' %>
+    <p class="text-muted small mb-1">¿Aún no tienes cuenta en MiReceta?</p>
+    <%= link_to new_registration_path(resource_name), class: "btn btn-outline-warning text-dark btn-sm rounded-pill fw-semibold" do %>
+      <i class="bi bi-person-plus me-1"></i> Crear una cuenta nueva
+    <% end %>
+  <% end %>
+
+  <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+    <%= link_to new_password_path(resource_name), class: "btn btn-link btn-sm text-decoration-none text-secondary mt-1" do %>
+      <i class="bi bi-key me-1"></i> ¿Olvidaste tu contraseña?
+    <% end %>
+  <% end %>
+</div>

@@ -1,16 +1,35 @@
-<h2>Forgot your password?</h2>
+<div class="auth-wrapper py-3">
+  <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+    <div class="card auth-card">
+      <div class="auth-header text-center">
+        <div class="auth-icon-circle">
+          <i class="bi bi-key-fill"></i>
+        </div>
+        <h2 class="h4 fw-bold mb-1">Recuperar contraseña</h2>
+        <p class="text-white-50 small mb-0">Te enviaremos instrucciones a tu correo electrónico</p>
+      </div>
 
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+      <div class="card-body p-4">
+        <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+          <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+          <div class="mb-4">
+            <%= f.label :email, "Correo electrónico", class: "form-label fw-semibold small" %>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", placeholder: "ejemplo@correo.com", required: true %>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <%= f.submit "Enviar instrucciones", class: "btn btn-warning text-dark fw-bold py-2 rounded-pill shadow-sm" %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="card-footer bg-light border-0 text-center py-3 px-4">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
   </div>
-
-  <div class="actions">
-    <%= f.submit "Send me reset password instructions" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>
