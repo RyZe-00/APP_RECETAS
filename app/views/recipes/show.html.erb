@@ -1,0 +1,58 @@
+<% if @recipe %>
+
+  <div class="recipe-details p-4 mb-4 bg-light rounded">
+    <% if @recipe.image.attached? %>
+      <%= image_tag @recipe.image, id: "recipe-image", class: "card-img-top img-fluid mb-3" %>
+    <% end %>
+
+    <h2 class="text-primary"><%= @recipe.title %></h2>
+    <p class="font-italic text-secondary"><strong>Ingredientes:</strong></p>
+    <p><%= @recipe.ingredients %></p>
+    <p class="font-italic text-secondary"><strong>Instrucciones:</strong></p>
+    <p><%= @recipe.instructions %></p>
+
+    <div class="tags">
+      <strong class="text-secondary">Etiquetas:</strong>
+      <% @recipe.tag_list.each do |tag| %>
+        <span class="badge badge-info"><%= tag %></span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="comments-section">
+    <h3 class="text-primary">Comentarios</h3>
+    <% @recipe.comments.each do |comment| %>
+      <div class="comment p-3 mb-3 bg-white rounded border">
+        <p><strong class="text-info"><%= comment.user.email %>:</strong> <%= comment.body %></p>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="actions mt-4">
+    <% if user_signed_in? %>
+      <% if current_user == @recipe.user %> <!-- Agrega esta línea para verificar si el usuario es el propietario de la receta -->
+        <%= link_to "Editar", edit_recipe_path(@recipe), class: "btn btn-secondary mr-2" %>
+        <%= button_to "Eliminar", @recipe, method: :delete, data: { confirm: '¿Estás seguro?' }, class: "btn btn-danger" %>
+      <% end %>
+      <% if current_user.favorite_recipes.include?(@recipe) %>
+        <%= button_to "Eliminar de favoritos", toggle_favorite_recipe_path(@recipe), method: :post, class: "btn btn-danger" %>
+      <% else %>
+        <!-- Aquí agrega el botón de favoritos con una estrella -->
+        <%= button_to "Añadir a favoritos", toggle_favorite_recipe_path(@recipe), method: :post, class: "btn btn-primary" %>
+      <% end %>
+
+      <%= form_with(model: [@recipe, Comment.new], url: recipe_comments_path(@recipe)) do |form| %>
+        <div class="form-group mt-3">
+          <%= form.text_area :body, placeholder: "Escribe tu comentario aquí", class: "form-control" %>
+        </div>
+        <%= form.submit "Agregar comentario", class: "btn btn-primary" %>
+      <% end %>
+      <%= link_to "Retroceder", recipes_path, class: "btn btn-secondary" %>
+    <% else %>
+      <%= link_to "Retroceder", recipes_path, class: "btn btn-secondary" %>
+    <% end %>
+  </div>
+
+<% else %>
+  <p>La receta no se encontró.</p>
+<% end %>

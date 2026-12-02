@@ -1,0 +1,79 @@
+<h1>Recetas</h1>
+
+<% if user_signed_in? %>
+  <%= link_to 'Nueva Receta', new_recipe_path, class: 'btn btn-primary mb-3' %>
+<% end %>
+
+<%= search_form_for @q do |f| %>
+  <div class="form-group">
+    <%= f.label :title_cont, "Buscar por título" %>
+    <div class="input-group">
+      <%= f.search_field :title_cont, class: 'form-control' %>
+      <div class="input-group-append">
+        <%= f.submit "Buscar", class: 'btn btn-primary' %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<div class="row">
+  <% @recipes.each do |recipe| %>
+  <div class="col-lg-4 mb-4">
+    <div class="card">
+      <% if recipe.image.attached? %>
+        <!-- Título -->
+        <h5 class="card-title text-center mt-3"><%= recipe.title %></h5>
+
+        <!-- Aquí muestras la imagen -->
+        <%= image_tag recipe.image, class: "card-img-top img-fluid" %>
+
+        <!-- Botones de acción -->
+        <div class="card-footer d-flex justify-content-center">
+          <%= link_to recipe do %>
+            <% if user_signed_in? && current_user == recipe.user %>
+              <div class="btn-group" role="group">
+                <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
+                <%= link_to 'Editar', edit_recipe_path(recipe), class: 'btn btn-outline-secondary mx-1' %>
+                <%= link_to 'Eliminar', recipe, method: :delete, data: { confirm: '¿Estás seguro?' }, class: 'btn btn-outline-danger mx-1' %>
+              </div>
+            <% elsif user_signed_in? %>
+              <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
+            <% else %>
+              <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
+            <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <!-- Si no hay imagen adjunta, muestra un texto alternativo o deja en blanco -->
+        <div class="card-body">
+          <h5 class="card-title text-center"><%= recipe.title %></h5>
+          <p class="card-text">Ingredientes: <%= truncate(recipe.ingredients, length: 50) %></p>
+          <p class="card-text">Instrucciones: <%= truncate(recipe.instructions, length: 100) %></p>
+          <p class="card-text">Usuario: <%= recipe.user.email %></p>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="card-footer d-flex justify-content-center">
+          <%= link_to recipe do %>
+            <% if user_signed_in? && current_user == recipe.user %>
+              <div class="btn-group" role="group">
+                <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
+                <%= link_to 'Editar', edit_recipe_path(recipe), class: 'btn btn-outline-secondary mx-1' %>
+                <%= link_to 'Eliminar', recipe, method: :delete, data: { confirm: '¿Estás seguro?' }, class: 'btn btn-outline-danger mx-1' %>
+              </div>
+            <% elsif user_signed_in? %>
+              <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
+            <% else %>
+              <%= link_to 'Ver', recipe, class: 'btn btn-outline-primary mx-1' %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+</div>
+
+
+
+

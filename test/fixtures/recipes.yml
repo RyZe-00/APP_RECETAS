@@ -1,0 +1,14 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: Example Recipe
+  ingredients: "Ingredient 1, Ingredient 2"
+  instructions: "Step 1, Step 2"
+  user: one
+
+
+two:
+  title: MyString
+  ingredients: MyText
+  instructions: MyText
+  user: two

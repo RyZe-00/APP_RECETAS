@@ -1,0 +1,119 @@
+<%= form_with(model: @recipe, local: true, html: { class: "needs-validation", novalidate: true }) do |form| %>
+  <% if @recipe.errors.any? %>
+    <div class="alert alert-danger">
+      <h2><%= pluralize(@recipe.errors.count, "error") %> prohibited this recipe from being saved:</h2>
+
+      <ul>
+        <% @recipe.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :Titulo, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+    <div class="invalid-feedback">
+      Please provide a title.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :Ingredientes, class: "form-label" %>
+    <%= form.text_area :ingredients, class: "form-control", rows: 4, required: true %>
+    <div class="invalid-feedback">
+      Please provide ingredients.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :Instrucciones, class: "form-label" %>
+    <%= form.text_area :instructions, class: "form-control", rows: 6, required: true %>
+    <div class="invalid-feedback">
+      Please provide instructions.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :Imagen, class: "form-label" %>
+    <div class="input-group">
+      <div class="custom-file">
+        <%= form.file_field :image, class: "custom-file-input", id: "inputGroupFile" %>
+        <label class="custom-file-label" for="inputGroupFile">Seleccionar Imagen</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vista previa de la imagen -->
+  <div id="imagePreview" style="display: none;">
+    <img id="previewImg" class="img-thumbnail" src="#" alt="Vista previa de la imagen">
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :Usuario, class: "form-label" %>
+    <%= form.text_field :user_id, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :tag_list, "Etiquetas (separadas por comas):", class: "form-label" %>
+    <%= form.text_field :tag_list, value: @recipe.tag_list.join(', '), class: "form-control" %>
+  </div>
+
+  <%= form.submit "Guardar", class: "btn btn-primary" %>
+<% end %>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const inputField = document.getElementById("inputGroupFile");
+    const previewImage = document.getElementById("previewImg");
+
+    inputField.addEventListener("change", function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        
+        reader.onload = function() {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Definir el tamaño máximo
+            const maxSize = 300; // Tamaño máximo en píxeles
+
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > maxSize) {
+                height *= maxSize / width;
+                width = maxSize;
+              }
+            } else {
+              if (height > maxSize) {
+                width *= maxSize / height;
+                height = maxSize;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            ctx.drawImage(img, 0, 0, width, height);
+
+            previewImage.src = canvas.toDataURL('image/jpeg');
+            document.getElementById("imagePreview").style.display = "block";
+          }
+
+          img.src = reader.result;
+        }
+        
+        reader.readAsDataURL(file);
+      } else {
+        previewImage.src = "";
+        document.getElementById("imagePreview").style.display = "none";
+      }
+    });
+  });
+</script>
