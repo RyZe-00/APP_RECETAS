@@ -21,7 +21,9 @@ class RecipesController < ApplicationController
     @recipe = current_user.recipes.build
   end
 
-  def edit; end
+  def edit
+    # Renderiza el formulario usando @recipe cargado por set_recipe.
+  end
 
   def create
     @recipe = current_user.recipes.build(recipe_params)

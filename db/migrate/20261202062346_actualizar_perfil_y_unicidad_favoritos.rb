@@ -21,7 +21,7 @@ class ActualizarPerfilYUnicidadFavoritos < ActiveRecord::Migration[7.0]
     Favorite.reset_column_information
     duplicados = Favorite.group(:user_id, :recipe_id).having("COUNT(*) > 1").pluck(:user_id, :recipe_id)
     duplicados.each do |uid, rid|
-      ids = Favorite.where(user_id: uid, recipe_id: rid).order(:id).pluck(:id)
+      ids = Favorite.where(user_id: uid, recipe_id: rid).order(:id).ids
       Favorite.where(id: ids.drop(1)).delete_all
     end
 

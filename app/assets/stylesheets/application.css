@@ -39,7 +39,7 @@ body {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: rgba(255, 193, 7, 0.18);
+  background: #2b3440;
   color: #ffc107;
   display: inline-flex;
   align-items: center;
@@ -51,7 +51,7 @@ body {
 .auth-card .input-group-text {
   background-color: #f8f9fa;
   border-right: 0;
-  color: #6c757d;
+  color: #495057;
 }
 
 .auth-card .form-control {
