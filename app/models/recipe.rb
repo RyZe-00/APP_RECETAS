@@ -1,22 +1,24 @@
 class Recipe < ApplicationRecord
   belongs_to :user
-  has_many :favorites
+  has_many :favorites, dependent: :destroy
   has_many :favorited_by, through: :favorites, source: :user
-  has_many :comments
+  has_many :comments, dependent: :destroy
   acts_as_taggable_on :tags
   has_one_attached :image
 
-  def self.ransackable_attributes(auth_object = nil)
-    ["title", "ingredients", "instructions"] # Agrega los atributos que deseas permitir que Ransack busque
+  validates :title, :ingredients, :instructions, presence: true
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[title ingredients instructions]
   end
 
-  # Configuración para la búsqueda con Ransack
+  def self.ransackable_associations(_auth_object = nil)
+    %w[tags taggings user]
+  end
+
   def self.search(params)
-    recipes = self.all
-    if params[:q].present?
-      recipes = recipes.ransack(params[:q]).result
-    else
-      recipes
-    end
+    return all if params[:q].blank?
+
+    ransack(params[:q]).result
   end
 end

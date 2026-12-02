@@ -1,43 +1,87 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<div class="row justify-content-center py-3">
+  <div class="col-12 col-md-8 col-lg-7">
+    <div class="card auth-card">
+      <div class="auth-header text-center">
+        <div class="auth-icon-circle">
+          <i class="bi bi-person-badge-fill"></i>
+        </div>
+        <h2 class="h4 fw-bold mb-1">Mi Perfil</h2>
+        <p class="text-white-50 small mb-0">Actualiza tu información personal y de acceso en MiReceta</p>
+      </div>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+      <div class="card-body p-4">
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+          <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+          <h3 class="h6 fw-bold text-uppercase text-muted mb-3">Datos personales</h3>
+
+          <div class="mb-3">
+            <%= f.label :nombre_completo, "Nombre completo *", class: "form-label fw-semibold small" %>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <%= f.text_field :nombre_completo, class: "form-control", maxlength: 80, required: true, placeholder: "Ej. Oliver Santos" %>
+            </div>
+            <div class="form-text">Este nombre se mostrará como autor en tus recetas y comentarios.</div>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :telefono, "Teléfono (opcional)", class: "form-label fw-semibold small" %>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+              <%= f.telephone_field :telefono, class: "form-control", maxlength: 20, placeholder: "Ej. 987654321" %>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :biografia, "Biografía (opcional)", class: "form-label fw-semibold small" %>
+            <%= f.text_area :biografia, rows: 3, class: "form-control border", maxlength: 500, placeholder: "Cuéntanos brevemente qué tipo de recetas te gusta preparar..." %>
+          </div>
+
+          <hr class="my-4">
+          <h3 class="h6 fw-bold text-uppercase text-muted mb-3">Datos de cuenta</h3>
+
+          <div class="mb-3">
+            <%= f.label :email, "Correo electrónico", class: "form-label fw-semibold small" %>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <%= f.email_field :email, autocomplete: "email", class: "form-control", required: true %>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <%= f.label :password, "Nueva contraseña (opcional)", class: "form-label fw-semibold small" %>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <%= f.password_field :password, autocomplete: "new-password", class: "form-control", placeholder: "Déjalo vacío si no cambia" %>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <%= f.label :password_confirmation, "Confirmar nueva contraseña", class: "form-label fw-semibold small" %>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+                <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", placeholder: "Repite la nueva contraseña" %>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4 p-3 bg-light rounded-3 border">
+            <%= f.label :current_password, "Contraseña actual (obligatoria para guardar cambios) *", class: "form-label fw-semibold small" %>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-key"></i></span>
+              <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control", required: true, placeholder: "Ingresa tu contraseña actual" %>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <%= link_to root_path, class: "btn btn-outline-secondary rounded-pill px-4" do %>
+              <i class="bi bi-arrow-left me-1"></i> Cancelar
+            <% end %>
+            <%= f.submit "Guardar cambios", class: "btn btn-warning text-dark fw-bold rounded-pill px-4 shadow-sm" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
   </div>
-
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
-
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
-    <% end %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>

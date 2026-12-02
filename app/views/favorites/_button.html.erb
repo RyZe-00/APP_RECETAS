@@ -1,0 +1,25 @@
+<% es_favorita = user_signed_in? && current_user.favorites.exists?(recipe_id: recipe.id) %>
+<% total_favoritos = recipe.favorites.size %>
+
+<div id="<%= dom_id(recipe, :favorite) %>" class="d-inline-block no-print">
+  <% if user_signed_in? %>
+    <%= button_to toggle_favorite_recipe_path(recipe),
+                  method: :post,
+                  form: { class: "d-inline" },
+                  class: "btn btn-sm rounded-pill d-inline-flex align-items-center gap-1 #{es_favorita ? 'btn-warning text-dark fw-semibold shadow-sm' : 'btn-outline-secondary'}",
+                  aria: { pressed: es_favorita.to_s, label: es_favorita ? "Quitar de favoritos" : "Guardar en favoritos" },
+                  data: { turbo_submits_with: "Guardando..." } do %>
+      <i class="bi <%= es_favorita ? 'bi-star-fill' : 'bi-star' %>"></i>
+      <span><%= es_favorita ? "Guardada" : "Guardar" %></span>
+      <span class="badge <%= es_favorita ? 'bg-dark text-white' : 'bg-secondary' %> ms-1"><%= total_favoritos %></span>
+    <% end %>
+  <% else %>
+    <%= link_to new_user_session_path,
+                class: "btn btn-sm btn-outline-secondary rounded-pill d-inline-flex align-items-center gap-1",
+                title: "Inicia sesión para guardar en favoritos" do %>
+      <i class="bi bi-star"></i>
+      <span>Guardar</span>
+      <span class="badge bg-secondary ms-1"><%= total_favoritos %></span>
+    <% end %>
+  <% end %>
+</div>

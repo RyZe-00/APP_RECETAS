@@ -1,0 +1,7 @@
+<%= turbo_stream.replace dom_id(@recipe, :favorite) do %>
+  <%= render "favorites/button", recipe: @recipe.reload %>
+<% end %>
+
+<% unless current_user.favorites.exists?(recipe_id: @recipe.id) %>
+  <%= turbo_stream.remove dom_id(@recipe, :favorite_card) %>
+<% end %>

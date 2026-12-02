@@ -14,10 +14,18 @@
           <%= render "devise/shared/error_messages", resource: resource %>
 
           <div class="mb-3">
+            <%= f.label :nombre_completo, "Nombre completo", class: "form-label fw-semibold small" %>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <%= f.text_field :nombre_completo, autofocus: true, class: "form-control", maxlength: 80, placeholder: "Ej. Oliver Santos", required: true %>
+            </div>
+          </div>
+
+          <div class="mb-3">
             <%= f.label :email, "Correo electrónico", class: "form-label fw-semibold small" %>
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-              <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", placeholder: "ejemplo@correo.com", required: true %>
+              <%= f.email_field :email, autocomplete: "email", class: "form-control", placeholder: "ejemplo@correo.com", required: true %>
             </div>
           </div>
 
