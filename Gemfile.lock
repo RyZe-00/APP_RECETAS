@@ -146,9 +146,7 @@ GEM
     method_source (1.1.0)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
-    minitest (6.1.0)
-      drb (~> 2.0)
-      prism (>= 1.5, < 3)
+    minitest (5.27.0)
     msgpack (1.8.7)
     mutex_m (0.3.0)
     net-imap (0.6.8)
@@ -296,6 +294,7 @@ DEPENDENCIES
   devise
   importmap-rails
   jbuilder
+  minitest (~> 5.25)
   puma (~> 5.0)
   rails (~> 7.0.8, >= 7.0.8.1)
   ransack

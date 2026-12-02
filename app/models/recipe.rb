@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Modelo principal para almacenar y buscar recetas culinarias.
 class Recipe < ApplicationRecord
   belongs_to :user
   has_many :favorites, dependent: :destroy

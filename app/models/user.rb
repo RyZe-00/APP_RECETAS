@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Modelo de usuarios registrados y datos de perfil.
 class User < ApplicationRecord
   has_many :recipes, dependent: :destroy
   has_many :favorites, dependent: :destroy
@@ -14,7 +17,7 @@ class User < ApplicationRecord
   validates :telefono, length: { maximum: 20 }, allow_blank: true
 
   def nombre_mostrar
-    nombre_completo.presence || email.to_s.split("@").first
+    nombre_completo.presence || email.to_s.split('@').first
   end
 
   private
@@ -22,6 +25,6 @@ class User < ApplicationRecord
   def asignar_nombre_por_defecto
     return if nombre_completo.present? || email.blank?
 
-    self.nombre_completo = email.split("@").first.first(80)
+    self.nombre_completo = email.split('@').first.first(80)
   end
 end

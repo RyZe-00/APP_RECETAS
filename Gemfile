@@ -79,3 +79,4 @@ group :test do
   gem "webdrivers"
 
 end
+gem "minitest", "~> 5.25"

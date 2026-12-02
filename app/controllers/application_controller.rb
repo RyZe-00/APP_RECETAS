@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Controlador base de la aplicacion MiReceta.
 class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
   rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
@@ -13,6 +16,6 @@ class ApplicationController < ActionController::Base
   private
 
   def record_not_found
-    redirect_to recipes_path, alert: "Registro no encontrado."
+    redirect_to recipes_path, alert: 'Registro no encontrado.'
   end
 end

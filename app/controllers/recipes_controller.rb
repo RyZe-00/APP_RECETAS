@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Controlador encargado de la gestion CRUD de recetas.
 class RecipesController < ApplicationController
   before_action :authenticate_user!, only: %i[new edit create update destroy]
   before_action :set_recipe, only: %i[show edit update destroy]
@@ -25,7 +28,7 @@ class RecipesController < ApplicationController
     asignar_etiquetas(@recipe)
 
     if @recipe.save
-      redirect_to @recipe, notice: "Receta creada correctamente."
+      redirect_to @recipe, notice: 'Receta creada correctamente.'
     else
       render :new, status: :unprocessable_entity
     end
@@ -35,7 +38,7 @@ class RecipesController < ApplicationController
     asignar_etiquetas(@recipe)
 
     if @recipe.update(recipe_params)
-      redirect_to @recipe, notice: "Receta actualizada correctamente."
+      redirect_to @recipe, notice: 'Receta actualizada correctamente.'
     else
       render :edit, status: :unprocessable_entity
     end
@@ -43,7 +46,7 @@ class RecipesController < ApplicationController
 
   def destroy
     @recipe.destroy
-    redirect_to recipes_url, notice: "Receta eliminada correctamente."
+    redirect_to recipes_url, notice: 'Receta eliminada correctamente.'
   end
 
   private
@@ -55,7 +58,7 @@ class RecipesController < ApplicationController
   def authorize_owner!
     return if current_user == @recipe.user
 
-    redirect_to @recipe, alert: "No tienes permiso para modificar esta receta."
+    redirect_to @recipe, alert: 'No tienes permiso para modificar esta receta.'
   end
 
   def asignar_etiquetas(recipe)
